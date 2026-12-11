@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SPARDHA 2027 — the inter-college sports tournament and team management portal. Register teams and players, view fixtures, live scores and rankings." />
+  <title>SPARDHA 2027 | Inter-College Sports Championship</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="SPARDHA 2027 home">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">
+          <strong>SPARDHA 2027</strong>
+          <small>Inter-College Sports Championship</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a class="active" href="index.html">Home</a></li>
+        <li><a href="teams.html">Teams</a></li>
+        <li><a href="players.html">Players</a></li>
+        <li><a href="fixtures.html">Fixtures</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a class="nav-register" href="teams.html#register">Register</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="hero-badge"><span class="dot"></span> Registrations open · 18 teams confirmed</span>
+          <h1>SPARDHA <span>2027</span></h1>
+          <p class="hero-sub">
+            Four days. Six sports. One champion. The official inter-college sports tournament
+            and team management portal of the Department of Artificial Intelligence &amp; Machine Learning.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="teams.html#register">Register your team <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="fixtures.html">View fixtures</a>
+          </div>
+
+          <div class="hero-meta">
+            <div><strong>12 – 15 March 2027</strong><span>Tournament dates</span></div>
+            <div><strong>University Sports Complex</strong><span>Bengaluru, Karnataka</span></div>
+            <div><strong>Cricket · Football · More</strong><span>Six disciplines</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Tournament countdown">
+          <div class="hero-card-head">
+            <h2>Opening ceremony</h2>
+            <span class="badge badge-scheduled">Countdown</span>
+          </div>
+          <div class="countdown" id="heroCountdown" aria-live="off">
+            <div class="cd-box"><b data-unit="days">00</b><small>Days</small></div>
+            <div class="cd-box"><b data-unit="hours">00</b><small>Hours</small></div>
+            <div class="cd-box"><b data-unit="minutes">00</b><small>Minutes</small></div>
+            <div class="cd-box"><b data-unit="seconds">00</b><small>Seconds</small></div>
+          </div>
+          <div class="hero-card-foot">
+            <span data-countdown-label>Until the first whistle</span>
+            <strong>12 Mar · 09:00 AM</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="wrap stats">
+      <div class="stats-grid">
+        <div class="stat"><b>06</b><span>Sports disciplines</span></div>
+        <div class="stat"><b>18</b><span>Registered teams</span></div>
+        <div class="stat"><b>164</b><span>Student athletes</span></div>
+        <div class="stat"><b>₹1,00,000</b><span>Prize pool</span></div>
+      </div>
+    </div>
+
+    <!-- Sports categories -->
+    <section class="section" id="sports">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Choose your arena</span>
+            <h2 class="section-title">Six sports. <span class="text-lime">One glory.</span></h2>
+            <p class="section-desc">
+              From the roar of the cricket ground to the silence before a badminton smash —
+              pick a discipline and meet the teams fighting for the trophy.
+            </p>
+          </div>
+          <a class="btn btn-ghost btn-small" href="teams.html">Browse all teams</a>
+        </div>
+
+        <div class="card-grid">
+          <a class="sport-card reveal" href="teams.html?sport=Cricket">
+            <img src="images/cricket.jpg" alt="Batter playing a shot during a cricket match" />
+            <span class="tag">11-a-side</span>
+            <h3>Cricket</h3>
+            <p>Twenty-over matches, powerplay pressure and finishes that live long in memory.</p>
+            <span class="card-foot">3 teams · 39 players <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="sport-card reveal" href="teams.html?sport=Football">
+            <img src="images/football.jpg" alt="Football players competing on a grass pitch" />
+            <span class="tag">7-a-side</span>
+            <h3>Football</h3>
+            <p>Thirty minutes of end-to-end football with seven players and no room to hide.</p>
+            <span class="card-foot">3 teams · 33 players <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="sport-card reveal" href="teams.html?sport=Basketball">
+            <img src="images/basketball.jpg" alt="Basketball player shooting towards the hoop" />
+            <span class="tag">5v5</span>
+            <h3>Basketball</h3>
+            <p>Four quarters, a ticking shot clock and buckets that swing the momentum.</p>
+            <span class="card-foot">3 teams · 25 players <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="sport-card reveal" href="teams.html?sport=Badminton">
+            <img src="images/badminton.jpg" alt="Badminton player jumping for an overhead smash" />
+            <span class="tag">Singles &amp; doubles</span>
+            <h3>Badminton</h3>
+            <p>Five rubbers per tie. Reflexes, footwork and a smash that ends the rally.</p>
+            <span class="card-foot">3 teams · 17 players <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="sport-card reveal" href="teams.html?sport=Volleyball">
+            <img src="images/volleyball.jpg" alt="Volleyball players contesting a point at the net" />
+            <span class="tag">6v6</span>
+            <h3>Volleyball</h3>
+            <p>Blocks, digs and rallies that stretch into the final, decisive point.</p>
+            <span class="card-foot">3 teams · 28 players <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="sport-card reveal" href="teams.html?sport=Athletics">
+            <img src="images/athletics.jpg" alt="Athlete in starting blocks on a running track" />
+            <span class="tag">Track &amp; field</span>
+            <h3>Athletics</h3>
+            <p>Sprints, relays, jumps and throws — speed and strength in their purest form.</p>
+            <span class="card-foot">3 teams · 22 players <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Format + lists -->
+    <section class="section section-alt" id="format">
+      <div class="wrap split">
+        <div class="prose reveal">
+          <span class="kicker">How it works</span>
+          <h2 class="section-title">Built for competition,<br />run like clockwork.</h2>
+          <p>
+            SPARDHA 2027 is a four-day, multi-sport championship hosted across five venues.
+            Every discipline begins with a round-robin league, followed by knockout semifinals
+            and a final under the lights.
+          </p>
+          <p>
+            Teams register through this portal, submit their squad, and receive a confirmed
+            team ID. Points are awarded <strong>3 for a win</strong>, <strong>1 for a draw</strong>
+            and <strong>0 for a loss</strong>. In case of a tie on points, head-to-head result and
+            score difference decide the ranking.
+          </p>
+          <p>
+            <strong>Eligibility:</strong> every player must be a bonafide student of the
+            participating college, aged 16–25, with a valid college ID. A player may represent
+            only one team in one sport.
+          </p>
+
+          <div class="data-links">
+            <a class="data-link" href="xhtml/live-score.xhtml"><code>XHTML</code> Live score console</a>
+            <a class="data-link" href="xml/fixtures.xml"><code>XML</code> Fixture data</a>
+            <a class="data-link" href="xml/sports.dtd"><code>DTD</code> Data rules</a>
+          </div>
+        </div>
+
+        <div class="list-panel reveal">
+          <h3>Tournament stages</h3>
+          <ol class="step-list">
+            <li>Online team and player registration closes on 28 February 2027.</li>
+            <li>Squad verification and jersey number confirmation by the sports office.</li>
+            <li>Round-robin league matches across all six disciplines.</li>
+            <li>Knockout semifinals for the top two/three teams in each sport.</li>
+            <li>Finals, prize distribution and the championship trophy.</li>
+          </ol>
+
+          <h3>Every registered team gets</h3>
+          <ul class="check-list">
+            <li>Official team ID and digital participation certificate.</li>
+            <li>Match kit allowance and numbered jerseys.</li>
+            <li>Access to all five tournament venues and practice slots.</li>
+            <li>Physiotherapy support and on-site medical cover.</li>
+            <li>Live match scores, fixtures and ranking updates.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- At a glance table -->
+    <section class="section" id="glance">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Tournament at a glance</span>
+            <h2 class="section-title">The full <span class="text-lime">line-up</span></h2>
+            <p class="section-desc">
+              Confirmed entries, formats and venues for every discipline. Player counts are
+              updated live from the registration desk.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="data-table">
+            <caption>SPARDHA 2027 — event and entry summary</caption>
+            <thead>
+              <tr>
+                <th rowspan="2" scope="col">Sport</th>
+                <th rowspan="2" scope="col">Format</th>
+                <th colspan="2" scope="colgroup">Confirmed entries</th>
+                <th rowspan="2" scope="col">Venue</th>
+                <th rowspan="2" scope="col">Final</th>
+              </tr>
+              <tr>
+                <th scope="col">Teams</th>
+                <th scope="col">Players</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="team-cell">Cricket</td>
+                <td>11-a-side · 20 overs</td>
+                <td class="center">3</td>
+                <td class="center">39</td>
+                <td>Main Ground</td>
+                <td>15 Mar · 18:00</td>
+              </tr>
+              <tr>
+                <td class="team-cell">Football</td>
+                <td>7-a-side · 30 minutes</td>
+                <td class="center">3</td>
+                <td class="center">33</td>
+                <td>Football Turf</td>
+                <td>15 Mar · 16:00</td>
+              </tr>
+              <tr>
+                <td class="team-cell">Basketball</td>
+                <td>5v5 · 4 quarters</td>
+                <td class="center">3</td>
+                <td class="center">25</td>
+                <td>Indoor Arena</td>
+                <td>15 Mar · 14:00</td>
+              </tr>
+              <tr>
+                <td class="team-cell">Badminton</td>
+                <td>Singles &amp; doubles</td>
+                <td class="center">3</td>
+                <td class="center">17</td>
+                <td>Indoor Arena</td>
+                <td>15 Mar · 11:00</td>
+              </tr>
+              <tr>
+                <td class="team-cell">Volleyball</td>
+                <td>6v6 · best of 3</td>
+                <td class="center">3</td>
+                <td class="center">28</td>
+                <td>Volleyball Court</td>
+                <td>15 Mar · 12:30</td>
+              </tr>
+              <tr>
+                <td class="team-cell">Athletics</td>
+                <td>Track &amp; field</td>
+                <td class="center">3</td>
+                <td class="center">22</td>
+                <td>Athletics Track</td>
+                <td>15 Mar · 09:00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="cta reveal">
+          <span class="kicker">Deadline · 28 February 2027</span>
+          <h2>Your college. Your team. Your moment.</h2>
+          <p>
+            Register a squad, add your players and lock in your jersey numbers.
+            Team fees are calculated instantly based on squad size.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="teams.html#register">Register a team</a>
+            <a class="btn btn-ghost" href="players.html#register">Register a player</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">S</span>
+          <span class="brand-text">
+            <strong>SPARDHA 2027</strong>
+            <small>Inter-College Sports Championship</small>
+          </span>
+        </a>
+        <p>
+          Organised by the Department of Artificial Intelligence &amp; Machine Learning.
+          University Sports Complex, Bengaluru — 12 to 15 March 2027.
+        </p>
+        <div class="data-links">
+          <a class="data-link" href="xml/teams.xml"><code>XML</code> Teams</a>
+          <a class="data-link" href="xml/players.xml"><code>XML</code> Players</a>
+          <a class="data-link" href="xml/fixtures.xml"><code>XML</code> Fixtures</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Portal</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="teams.html">Teams</a></li>
+          <li><a href="players.html">Players</a></li>
+          <li><a href="fixtures.html">Fixtures</a></li>
+          <li><a href="results.html">Results</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Sports</h4>
+        <ul>
+          <li><a href="teams.html?sport=Cricket">Cricket</a></li>
+          <li><a href="teams.html?sport=Football">Football</a></li>
+          <li><a href="teams.html?sport=Basketball">Basketball</a></li>
+          <li><a href="teams.html?sport=Badminton">Badminton</a></li>
+          <li><a href="teams.html?sport=Volleyball">Volleyball</a></li>
+          <li><a href="teams.html?sport=Athletics">Athletics</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="xhtml/live-score.xhtml">Live score (XHTML)</a></li>
+          <li><a href="xml/teams.xml">Teams XML</a></li>
+          <li><a href="xml/players.xml">Players XML</a></li>
+          <li><a href="xml/fixtures.xml">Fixtures XML</a></li>
+          <li><a href="xml/sports.dtd">Sports DTD</a></li>
+          <li><a href="xml/sports.css">XML stylesheet</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:sports@aiml.edu.in">sports@aiml.edu.in</a></li>
+          <li><a href="tel:+918045678900">+91 80 4567 8900</a></li>
+          <li><a href="teams.html#register">Registration desk</a></li>
+          <li><a href="fixtures.html#venues">Venue directory</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <span>© <span id="year">2027</span> SPARDHA 2027 · Department of AIML. All rights reserved.</span>
+      <span>Built with HTML5, CSS3, JavaScript, XHTML &amp; XML · <a href="xml/sports.dtd">View DTD</a></span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

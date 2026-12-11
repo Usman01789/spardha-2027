@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="sports.css"?>
+<!DOCTYPE fixtures SYSTEM "sports.dtd">
+<fixtures>
+  <fixture id="F01">
+    <sport>Cricket</sport>
+    <round>League</round>
+    <teamA>Mysore Mavericks</teamA>
+    <teamB>Coastal Titans</teamB>
+    <date>2027-03-12</date>
+    <time>09:00</time>
+    <venue>Main Ground</venue>
+    <status>Completed</status>
+  </fixture>
+
+  <fixture id="F02">
+    <sport>Cricket</sport>
+    <round>League</round>
+    <teamA>Royal Strikers</teamA>
+    <teamB>Mysore Mavericks</teamB>
+    <date>2027-03-13</date>
+    <time>09:00</time>
+    <venue>Main Ground</venue>
+    <status>Completed</status>
+  </fixture>
+
+  <fixture id="F03">
+    <sport>Cricket</sport>
+    <round>League</round>
+    <teamA>Coastal Titans</teamA>
+    <teamB>Royal Strikers</teamB>
+    <date>2027-03-14</date>
+    <time>09:00</time>
+    <venue>Main Ground</venue>
+    <status>Scheduled</status>
+  </fixture>
+
+  <fixture id="F04">
+    <sport>Football</sport>
+    <round>League</round>
+    <teamA>United Strikers FC</teamA>
+    <teamB>Deccan Dynamos</teamB>
+    <date>2027-03-12</date>
+    <time>10:30</time>
+    <venue>Football Turf</venue>
+    <status>Completed</status>
+  </fixture>
+
+  <fixture id="F05">
+    <sport>Football</sport>
+    <round>League</round>
+    <teamA>Coastal United</teamA>
+    <teamB>Deccan Dynamos</teamB>
+    <date>2027-03-13</date>
+    <time>10:30</time>
+    <venue>Football Turf</venue>
+    <status>Completed</status>
+  </fixture>
+
+  <fixture id="F06">
+    <sport>Football</sport>
+    <round>League</round>
+    <teamA>United Strikers FC</teamA>
+    <teamB>Coastal United</teamB>
+    <date>2027-03-14</date>
+    <time>10:30</time>
+    <venue>Football Turf</venue>
+    <status>Completed</status>
+  </fixture>
+
+  <fixture id="F07">
+    <sport>Basketball</sport>
+    <round>League</round>
+    <teamA>Hoops Academy</teamA>
+    <teamB>Slam Dunkers</teamB>
+    <date>2027-03-12</date>
+    <time>12:00</time>
+    <venue>Indoor Arena</venue>
+    <status>Completed</status>
+  </fixture>
+
+  <fixture id="F08">
+    <sport>Basketball</sport>
+    <round>League</round>
+    <teamA>Court Kings</teamA>
+    <teamB>Slam Dunkers</teamB>
+    <date>2027-03-13</date>
+    <time>12:00</time>
+    <venue>Indoor Arena</venue>
+    <status>Completed</status>
+  </fixture>
+
+  <fixture id="F09">
+    <sport>Basketball</sport>
+    <round>League</round>
+    <teamA>Hoops Academy</teamA>
+    <teamB>Court Kings</teamB>
+    <date>2027-03-14</date>
+    <time>12:00</time>
+    <venue>Indoor Arena</venue>
+    <status>Scheduled</status>
+  </fixture>
+
+  <fixture id="F10">
+    <sport>Badminton</sport>
+    <round>League</round>
+    <teamA>Smash Kings</teamA>
+    <teamB>Net Ninjas</teamB>
+    <date>2027-03-12</date>
+    <time>14:00</time>
+    <venue>Indoor Arena</venue>
+    <status>Completed</status>
+  </fixture>
+
+  <fixture id="F11">
+    <sport>Badminton</sport>
+    <round>League</round>
+    <teamA>Shuttle Storm</teamA>
+    <teamB>Net Ninjas</teamB>
+    <date>2027-03-13</date>
+    <time>14:00</time>
+    <venue>Indoor Arena</venue>
+    <status>Completed</status>
+  </fixture>
+
+  <fixture id="F12">
+    <sport>Badminton</sport>
+    <round>League</round>
+    <teamA>Smash Kings</teamA>
+    <teamB>Shuttle Storm</teamB>
+    <date>2027-03-14</date>
+    <time>14:00</time>
+    <venue>Indoor Arena</venue>
+    <status>Scheduled</status>
+  </fixture>
+
+  <fixture id="F13">
+    <sport>Volleyball</sport>
+    <round>League</round>
+    <teamA>Spikers United</teamA>
+    <teamB>Block Party</teamB>
+    <date>2027-03-12</date>
+    <time>15:30</time>
+    <venue>Volleyball Court</venue>
+    <status>Completed</status>
+  </fixture>
+
+  <fixture id="F14">
+    <sport>Volleyball</sport>
+    <round>League</round>
+    <teamA>Ace Attackers</teamA>
+    <teamB>Block Party</teamB>
+    <date>2027-03-13</date>
+    <time>15:30</time>
+    <venue>Volleyball Court</venue>
+    <status>Completed</status>
+  </fixture>
+
+  <fixture id="F15">
+    <sport>Volleyball</sport>
+    <round>League</round>
+    <teamA>Spikers United</teamA>
+    <teamB>Ace Attackers</teamB>
+    <date>2027-03-14</date>
+    <time>15:30</time>
+    <venue>Volleyball Court</venue>
+    <status>Scheduled</status>
+  </fixture>
+
+  <fixture id="F16">
+    <sport>Athletics</sport>
+    <round>League</round>
+    <teamA>Track Blazers</teamA>
+    <teamB>Sprint Society</teamB>
+    <date>2027-03-12</date>
+    <time>16:30</time>
+    <venue>Athletics Track</venue>
+    <status>Completed</status>
+  </fixture>
+
+  <fixture id="F17">
+    <sport>Athletics</sport>
+    <round>League</round>
+    <teamA>Field Force</teamA>
+    <teamB>Sprint Society</teamB>
+    <date>2027-03-13</date>
+    <time>16:30</time>
+    <venue>Athletics Track</venue>
+    <status>Completed</status>
+  </fixture>
+
+  <fixture id="F18">
+    <sport>Athletics</sport>
+    <round>League</round>
+    <teamA>Track Blazers</teamA>
+    <teamB>Field Force</teamB>
+    <date>2027-03-14</date>
+    <time>16:30</time>
+    <venue>Athletics Track</venue>
+    <status>Scheduled</status>
+  </fixture>
+</fixtures>

@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+  <title>Live Score Console | SPARDHA 2027</title>
+  <link rel="stylesheet" type="text/css" href="../css/live.css" />
+  <script type="text/javascript">
+  //<![CDATA[
+  (function () {
+    var XHTML_NS = "http://www.w3.org/1999/xhtml";
+    var runs = 0;
+    var wickets = 0;
+    var balls = 0;
+    var target = 169;
+    var maxBalls = 120;
+    var startedAt = new Date().getTime();
+
+    function byId(id) {
+      return document.getElementById(id);
+    }
+
+    function makeElement(tagName, text) {
+      var node = document.createElementNS(XHTML_NS, tagName);
+      if (typeof text !== "undefined") {
+        node.appendChild(document.createTextNode(text));
+      }
+      return node;
+    }
+
+    function addCommentary(text, type) {
+      var list = byId("commentaryList");
+      var item = makeElement("li", text);
+      item.setAttribute("class", type || "ball");
+      list.insertBefore(item, list.firstChild);
+      while (list.childNodes.length > 14) {
+        list.removeChild(list.lastChild);
+      }
+    }
+
+    function overText() {
+      return Math.floor(balls / 6) + "." + (balls % 6);
+    }
+
+    function updateScore() {
+      var ballsLeft = Math.max(0, maxBalls - balls);
+      var runsNeeded = Math.max(0, target - runs);
+      var crr = balls > 0 ? (runs / (balls / 6)) : 0;
+      var rrr = ballsLeft > 0 ? (runsNeeded / (ballsLeft / 6)) : 0;
+
+      byId("scoreRuns").firstChild.nodeValue = String(runs);
+      byId("scoreWickets").firstChild.nodeValue = String(wickets);
+      byId("overs").firstChild.nodeValue = overText() + " / 20.0 overs";
+      byId("runsNeeded").firstChild.nodeValue = String(runsNeeded);
+      byId("ballsLeft").firstChild.nodeValue = String(ballsLeft);
+      byId("crr").firstChild.nodeValue = crr.toFixed(2);
+      byId("rrr").firstChild.nodeValue = ballsLeft > 0 ? rrr.toFixed(2) : "0.00";
+
+      var status = byId("matchStatus");
+      if (wickets >= 10) {
+        status.firstChild.nodeValue = "All out — Coastal Titans win by " + (target - runs - 1) + " runs.";
+      } else if (runs >= target) {
+        status.firstChild.nodeValue = "Mysore Mavericks win by " + (10 - wickets) + " wickets!";
+      } else if (balls >= maxBalls) {
+        status.firstChild.nodeValue = "Match tied — scores level after 20 overs.";
+      } else {
+        status.firstChild.nodeValue = "Mysore Mavericks need " + runsNeeded + " runs from " + ballsLeft + " balls.";
+      }
+
+      byId("progressFill").setAttribute("style", "width:" + Math.min(100, (balls / maxBalls) * 100) + "%");
+    }
+
+    function addRuns(value) {
+      if (wickets >= 10 || balls >= maxBalls || runs >= target) {
+        return;
+      }
+      runs += value;
+      balls += 1;
+      addCommentary("Ball " + overText() + " — " + value + (value === 1 ? " run" : " runs") + " scored.", "run");
+      updateScore();
+    }
+
+    function addWicket() {
+      if (wickets >= 10 || balls >= maxBalls || runs >= target) {
+        return;
+      }
+      wickets += 1;
+      balls += 1;
+      addCommentary("Ball " + overText() + " — WICKET! Batter dismissed. " + wickets + " down.", "wicket");
+      updateScore();
+    }
+
+    function resetMatch() {
+      runs = 0;
+      wickets = 0;
+      balls = 0;
+      var list = byId("commentaryList");
+      while (list.firstChild) {
+        list.removeChild(list.firstChild);
+      }
+      addCommentary("Match reset. Waiting for the first ball.", "ball");
+      updateScore();
+    }
+
+    function updateTimer() {
+      var elapsed = Math.floor((new Date().getTime() - startedAt) / 1000);
+      var minutes = Math.floor(elapsed / 60);
+      var seconds = elapsed % 60;
+      byId("timer").firstChild.nodeValue =
+        (minutes < 10 ? "0" : "") + minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+    }
+
+    function init() {
+      byId("run0").addEventListener("click", function () { addRuns(0); }, false);
+      byId("run1").addEventListener("click", function () { addRuns(1); }, false);
+      byId("run2").addEventListener("click", function () { addRuns(2); }, false);
+      byId("run4").addEventListener("click", function () { addRuns(4); }, false);
+      byId("run6").addEventListener("click", function () { addRuns(6); }, false);
+      byId("wicketButton").addEventListener("click", addWicket, false);
+      byId("resetButton").addEventListener("click", resetMatch, false);
+
+      updateScore();
+      updateTimer();
+      window.setInterval(updateTimer, 1000);
+    }
+
+    window.addEventListener("load", init, false);
+  })();
+  //]]>
+  </script>
+</head>
+<body>
+  <div class="topbar">
+    <a href="../results.html">&#8592; Back to results</a>
+    <span class="live-pill">Live console</span>
+  </div>
+
+  <div class="console">
+    <div class="console-head">
+      <p class="kicker">XHTML 1.0 Strict · JavaScript enabled</p>
+      <h1>Mysore Mavericks <span>vs</span> Coastal Titans</h1>
+      <p class="meta">20-over league match · Main Ground · Match 1 · 12 March 2027</p>
+    </div>
+
+    <div class="scoreboard">
+      <div class="score-main">
+        <span class="team-code">MM</span>
+        <p class="big-score">
+          <strong id="scoreRuns">0</strong><span class="slash">/</span><strong id="scoreWickets">0</strong>
+        </p>
+        <p class="overs" id="overs">0.0 / 20.0 overs</p>
+      </div>
+
+      <div class="score-side">
+        <p class="status" id="matchStatus">Mysore Mavericks need 169 runs from 120 balls.</p>
+        <table class="mini-table">
+          <tr>
+            <th scope="row">Target</th>
+            <td>169</td>
+            <th scope="row">Balls left</th>
+            <td id="ballsLeft">120</td>
+          </tr>
+          <tr>
+            <th scope="row">Runs needed</th>
+            <td id="runsNeeded">169</td>
+            <th scope="row">Wickets</th>
+            <td>10</td>
+          </tr>
+          <tr>
+            <th scope="row">Current RR</th>
+            <td id="crr">0.00</td>
+            <th scope="row">Required RR</th>
+            <td id="rrr">8.45</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="progress">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="controls">
+      <p class="controls-label">Score the next ball</p>
+      <button type="button" id="run0">Dot ball</button>
+      <button type="button" id="run1">+1</button>
+      <button type="button" id="run2">+2</button>
+      <button type="button" id="run4">+4</button>
+      <button type="button" id="run6">+6</button>
+      <button type="button" id="wicketButton" class="danger">Wicket</button>
+      <button type="button" id="resetButton" class="ghost">Reset match</button>
+    </div>
+
+    <div class="commentary">
+      <h2>Ball-by-ball commentary</h2>
+      <ul id="commentaryList">
+        <li class="ball">Match started. Waiting for the first ball.</li>
+      </ul>
+    </div>
+
+    <p class="session">Session timer: <span id="timer">00:00</span> · Scores update instantly using DOM methods.</p>
+  </div>
+
+  <div class="page-footer">
+    <p>SPARDHA 2027 · Department of Artificial Intelligence &amp; Machine Learning</p>
+    <p><a href="../fixtures.html">Fixtures</a> · <a href="../results.html">Results</a> · <a href="../index.html">Home</a></p>
+  </div>
+</body>
+</html>

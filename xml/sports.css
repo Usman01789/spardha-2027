@@ -1,0 +1,346 @@
+/* ============================================================
+   SPARDHA 2027 — XML presentation stylesheet
+   Applied to teams.xml, players.xml and fixtures.xml through
+   the xml-stylesheet processing instruction.
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap");
+
+teams,
+players,
+fixtures {
+  display: block;
+  min-height: 100vh;
+  padding: 34px 22px 60px;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(94, 200, 255, 0.09), transparent 30rem),
+    radial-gradient(circle at 90% 10%, rgba(212, 255, 63, 0.07), transparent 26rem),
+    #070d18;
+  color: #eef3fb;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+teams::before,
+players::before,
+fixtures::before {
+  display: block;
+  max-width: 780px;
+  margin: 0 auto 4px;
+  color: #d4ff3f;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+teams::after,
+players::after,
+fixtures::after {
+  display: block;
+  max-width: 780px;
+  margin: 0 auto 26px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #9fb0c9;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+teams::before {
+  content: "SPARDHA 2027 — Team Register";
+}
+
+teams::after {
+  content: "XML data source · sports.dtd · 18 registered teams";
+}
+
+players::before {
+  content: "SPARDHA 2027 — Player Register";
+}
+
+players::after {
+  content: "XML data source · sports.dtd · 26 registered players";
+}
+
+fixtures::before {
+  content: "SPARDHA 2027 — Fixture List";
+}
+
+fixtures::after {
+  content: "XML data source · sports.dtd · 18 league fixtures";
+}
+
+/* ---------- Teams ---------- */
+teams > team {
+  display: block;
+  max-width: 780px;
+  margin: 0 auto 12px;
+  padding: 16px 20px 14px;
+  background: #101c31;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-left: 4px solid #d4ff3f;
+  border-radius: 12px;
+}
+
+teams > team > name {
+  display: block;
+  margin-bottom: 2px;
+  color: #d4ff3f;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+teams > team > sport {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #c2cfe1;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+teams > team > college,
+teams > team > captain,
+teams > team > email,
+teams > team > mobile,
+teams > team > squad,
+teams > team > fee {
+  display: block;
+  color: #c7d3e4;
+  font-size: 13px;
+}
+
+teams > team > college::before {
+  content: "College · ";
+  color: #7d8fa8;
+}
+
+teams > team > captain::before {
+  content: "Captain · ";
+  color: #7d8fa8;
+}
+
+teams > team > email::before {
+  content: "Email · ";
+  color: #7d8fa8;
+}
+
+teams > team > mobile::before {
+  content: "Mobile · ";
+  color: #7d8fa8;
+}
+
+teams > team > squad::before {
+  content: "Squad · ";
+  color: #7d8fa8;
+}
+
+teams > team > fee::before {
+  content: "Registration fee · ₹";
+  color: #7d8fa8;
+}
+
+/* ---------- Players ---------- */
+players > player {
+  display: block;
+  max-width: 780px;
+  margin: 0 auto 10px;
+  padding: 14px 20px;
+  background: #101c31;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+}
+
+players > player > name {
+  display: block;
+  margin-bottom: 4px;
+  color: #eef3fb;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+players > player > jersey {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #d4ff3f;
+  color: #07101c;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+players > player > jersey::before {
+  content: "#";
+}
+
+players > player > position,
+players > player > teamName,
+players > player > sport,
+players > player > age {
+  display: inline-block;
+  margin-right: 12px;
+  color: #c7d3e4;
+  font-size: 12px;
+}
+
+players > player > position::before {
+  content: "Position · ";
+  color: #7d8fa8;
+}
+
+players > player > teamName::before {
+  content: "Team · ";
+  color: #7d8fa8;
+}
+
+players > player > sport::before {
+  content: "Sport · ";
+  color: #7d8fa8;
+}
+
+players > player > age::before {
+  content: "Age · ";
+  color: #7d8fa8;
+}
+
+players > player > email,
+players > player > mobile {
+  display: block;
+  color: #7d8fa8;
+  font-size: 11px;
+}
+
+players > player > email::before {
+  content: "Email · ";
+}
+
+players > player > mobile::before {
+  content: "Mobile · ";
+}
+
+/* ---------- Fixtures ---------- */
+fixtures > fixture {
+  display: block;
+  max-width: 780px;
+  margin: 0 auto 12px;
+  padding: 15px 20px;
+  background: #101c31;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+}
+
+fixtures > fixture > sport {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(212, 255, 63, 0.12);
+  border: 1px solid rgba(212, 255, 63, 0.32);
+  color: #d4ff3f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+fixtures > fixture > round {
+  display: inline-block;
+  color: #9fb0c9;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+fixtures > fixture > teamA,
+fixtures > fixture > teamB {
+  display: block;
+  color: #eef3fb;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+fixtures > fixture > teamA {
+  margin-top: 8px;
+}
+
+fixtures > fixture > teamA::after {
+  content: "vs";
+  display: block;
+  margin: 1px 0;
+  color: #5f7290;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+fixtures > fixture > date,
+fixtures > fixture > time,
+fixtures > fixture > venue,
+fixtures > fixture > status {
+  display: inline-block;
+  margin-top: 8px;
+  margin-right: 14px;
+  color: #9fb0c9;
+  font-size: 11px;
+}
+
+fixtures > fixture > date::before {
+  content: "Date · ";
+  color: #64748b;
+}
+
+fixtures > fixture > time::before {
+  content: "Time · ";
+  color: #64748b;
+}
+
+fixtures > fixture > venue::before {
+  content: "Venue · ";
+  color: #64748b;
+}
+
+fixtures > fixture > status {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 200, 255, 0.28);
+  background: rgba(94, 200, 255, 0.08);
+  color: #8fdcff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  teams,
+  players,
+  fixtures {
+    padding: 24px 12px 40px;
+  }
+
+  teams::before,
+  players::before,
+  fixtures::before {
+    font-size: 27px;
+  }
+}

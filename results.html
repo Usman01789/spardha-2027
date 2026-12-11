@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SPARDHA 2027 match results, live points tables and team rankings. Publish a result and watch the standings update instantly." />
+  <title>Results &amp; Rankings | SPARDHA 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="SPARDHA 2027 home">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">
+          <strong>SPARDHA 2027</strong>
+          <small>Inter-College Sports Championship</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="teams.html">Teams</a></li>
+        <li><a href="players.html">Players</a></li>
+        <li><a href="fixtures.html">Fixtures</a></li>
+        <li><a class="active" href="results.html">Results</a></li>
+        <li><a class="nav-register" href="teams.html#register">Register</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span aria-hidden="true">/</span><span>Results</span>
+        </nav>
+        <h1>Results &amp; <span class="text-lime">rankings</span></h1>
+        <p>
+          Every completed match, every point. Rankings are calculated live from match results —
+          three points for a win, one for a draw, and score difference as the tie-breaker.
+        </p>
+        <div class="hero-actions" style="margin-top:22px;">
+          <a class="btn btn-primary" href="xhtml/live-score.xhtml">Open live console</a>
+          <a class="btn btn-ghost" href="fixtures.html">View fixtures</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Standings -->
+    <section class="section" id="standings">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Points table</span>
+            <h2 class="section-title">Team <span class="text-lime">standings</span></h2>
+            <p class="section-desc" id="standingsLeader">
+              Select a sport to view its current league table.
+            </p>
+          </div>
+        </div>
+
+        <div class="chips" id="standingsSportTabs" role="group" aria-label="Select a sport for standings" style="margin-bottom: 22px;">
+          <button class="chip active" type="button" data-sport="Cricket">Cricket</button>
+          <button class="chip" type="button" data-sport="Football">Football</button>
+          <button class="chip" type="button" data-sport="Basketball">Basketball</button>
+          <button class="chip" type="button" data-sport="Badminton">Badminton</button>
+          <button class="chip" type="button" data-sport="Volleyball">Volleyball</button>
+          <button class="chip" type="button" data-sport="Athletics">Athletics</button>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="data-table standings-table">
+            <caption id="standingsCaption">Cricket — league points table</caption>
+            <thead>
+              <tr>
+                <th scope="col">Pos</th>
+                <th scope="col">Team</th>
+                <th scope="col" class="center">P</th>
+                <th scope="col" class="center">W</th>
+                <th scope="col" class="center">D</th>
+                <th scope="col" class="center">L</th>
+                <th scope="col" class="center">PF</th>
+                <th scope="col" class="center">PA</th>
+                <th scope="col" class="center">DIFF</th>
+                <th scope="col" class="center">PTS</th>
+              </tr>
+            </thead>
+            <tbody id="standingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Match results -->
+    <section class="section section-alt" id="results">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Completed matches</span>
+            <h2 class="section-title">Match <span class="text-lime">results</span></h2>
+            <p class="section-desc">
+              Newest results first. Hover a row to highlight the winning side.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="chips" id="resultFilters" role="group" aria-label="Filter results by sport">
+            <button class="chip active" type="button" data-sport="All">All sports</button>
+            <button class="chip" type="button" data-sport="Cricket">Cricket</button>
+            <button class="chip" type="button" data-sport="Football">Football</button>
+            <button class="chip" type="button" data-sport="Basketball">Basketball</button>
+            <button class="chip" type="button" data-sport="Badminton">Badminton</button>
+            <button class="chip" type="button" data-sport="Volleyball">Volleyball</button>
+            <button class="chip" type="button" data-sport="Athletics">Athletics</button>
+          </div>
+          <span class="muted" id="resultCount" style="font-size:0.82rem;">13 results</span>
+        </div>
+
+        <div class="result-list" id="resultList" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Publish result -->
+    <section class="section" id="publish">
+      <div class="wrap">
+        <div class="split">
+          <div class="form-card reveal">
+            <div class="form-head">
+              <h2>Publish a result</h2>
+              <p>Match officials can add a completed result. Standings recalculate instantly.</p>
+            </div>
+
+            <form id="resultForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="resultSport">Sport <span class="req">*</span></label>
+                  <select id="resultSport" name="resultSport">
+                    <option value="">Select a sport</option>
+                  </select>
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="resultDate">Match date <span class="req">*</span></label>
+                  <input id="resultDate" name="resultDate" type="date" value="2027-03-15" />
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="resultTeamA">Team A <span class="req">*</span></label>
+                  <select id="resultTeamA" name="resultTeamA">
+                    <option value="">Select a sport first</option>
+                  </select>
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="resultTeamB">Team B <span class="req">*</span></label>
+                  <select id="resultTeamB" name="resultTeamB">
+                    <option value="">Select a sport first</option>
+                  </select>
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="resultScoreA">Team A score <span class="req">*</span></label>
+                  <input id="resultScoreA" name="resultScoreA" type="number" min="0" max="999" placeholder="e.g. 168" />
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="resultScoreB">Team B score <span class="req">*</span></label>
+                  <input id="resultScoreB" name="resultScoreB" type="number" min="0" max="999" placeholder="e.g. 152" />
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="calc-box" aria-live="polite">
+                <h4>Result preview</h4>
+                <div class="calc-row"><span>Match</span><b id="previewTeams">Select two teams</b></div>
+                <div class="calc-row"><span>Score</span><b id="previewScore">—</b></div>
+                <div class="calc-row total"><span>Outcome</span><b id="previewOutcome" style="font-size:1.1rem;">Awaiting score</b></div>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Publish result</button>
+                <button class="btn btn-ghost" type="reset">Clear form</button>
+              </div>
+            </form>
+
+            <div class="confirmation" id="resultConfirmation" role="status"></div>
+          </div>
+
+          <aside class="reveal">
+            <div class="list-panel" style="margin-bottom: 20px;">
+              <h3>How rankings work</h3>
+              <ol class="step-list">
+                <li>Win = 3 points, draw = 1 point, loss = 0 points.</li>
+                <li>Teams are ordered by total points.</li>
+                <li>Ties are broken by number of wins.</li>
+                <li>If still tied, score difference (PF − PA) decides.</li>
+                <li>Final head-to-head record settles any remaining tie.</li>
+              </ol>
+            </div>
+
+            <div class="list-panel">
+              <h3>Legend</h3>
+              <ul class="check-list">
+                <li><strong>P</strong> — matches played</li>
+                <li><strong>W / D / L</strong> — won, drawn, lost</li>
+                <li><strong>PF / PA</strong> — points for and against</li>
+                <li><strong>DIFF</strong> — score difference</li>
+                <li><strong>PTS</strong> — league points</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">S</span>
+          <span class="brand-text">
+            <strong>SPARDHA 2027</strong>
+            <small>Inter-College Sports Championship</small>
+          </span>
+        </a>
+        <p>
+          Organised by the Department of Artificial Intelligence &amp; Machine Learning.
+          University Sports Complex, Bengaluru — 12 to 15 March 2027.
+        </p>
+        <div class="data-links">
+          <a class="data-link" href="xml/teams.xml"><code>XML</code> Teams</a>
+          <a class="data-link" href="xml/players.xml"><code>XML</code> Players</a>
+          <a class="data-link" href="xml/fixtures.xml"><code>XML</code> Fixtures</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Portal</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="teams.html">Teams</a></li>
+          <li><a href="players.html">Players</a></li>
+          <li><a href="fixtures.html">Fixtures</a></li>
+          <li><a href="results.html">Results</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Sports</h4>
+        <ul>
+          <li><a href="teams.html?sport=Cricket">Cricket</a></li>
+          <li><a href="teams.html?sport=Football">Football</a></li>
+          <li><a href="teams.html?sport=Basketball">Basketball</a></li>
+          <li><a href="teams.html?sport=Badminton">Badminton</a></li>
+          <li><a href="teams.html?sport=Volleyball">Volleyball</a></li>
+          <li><a href="teams.html?sport=Athletics">Athletics</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="xhtml/live-score.xhtml">Live score (XHTML)</a></li>
+          <li><a href="xml/teams.xml">Teams XML</a></li>
+          <li><a href="xml/players.xml">Players XML</a></li>
+          <li><a href="xml/fixtures.xml">Fixtures XML</a></li>
+          <li><a href="xml/sports.dtd">Sports DTD</a></li>
+          <li><a href="xml/sports.css">XML stylesheet</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:sports@aiml.edu.in">sports@aiml.edu.in</a></li>
+          <li><a href="tel:+918045678900">+91 80 4567 8900</a></li>
+          <li><a href="teams.html#register">Registration desk</a></li>
+          <li><a href="fixtures.html#venues">Venue directory</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <span>© <span id="year">2027</span> SPARDHA 2027 · Department of AIML. All rights reserved.</span>
+      <span>Built with HTML5, CSS3, JavaScript, XHTML &amp; XML · <a href="xml/sports.dtd">View DTD</a></span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/results.js"></script>
+</body>
+</html>

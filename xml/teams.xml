@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="sports.css"?>
+<!DOCTYPE teams SYSTEM "sports.dtd">
+<teams>
+  <team id="T01" seed="1">
+    <name>Mysore Mavericks</name>
+    <sport>Cricket</sport>
+    <college>AIML Institute of Technology</college>
+    <captain>Arjun Rao</captain>
+    <email>arjun.rao@aiml.edu.in</email>
+    <mobile>9845012301</mobile>
+    <squad>14</squad>
+    <fee>2900</fee>
+  </team>
+
+  <team id="T02" seed="2">
+    <name>Coastal Titans</name>
+    <sport>Cricket</sport>
+    <college>St. Joseph's College</college>
+    <captain>Rohan Shetty</captain>
+    <email>rohan.shetty@sjc.edu.in</email>
+    <mobile>9880123456</mobile>
+    <squad>13</squad>
+    <fee>2800</fee>
+  </team>
+
+  <team id="T03" seed="3">
+    <name>Royal Strikers</name>
+    <sport>Cricket</sport>
+    <college>RV College of Engineering</college>
+    <captain>Vikram Nair</captain>
+    <email>vikram.nair@rvce.edu.in</email>
+    <mobile>9901234567</mobile>
+    <squad>12</squad>
+    <fee>2700</fee>
+  </team>
+
+  <team id="T04" seed="1">
+    <name>United Strikers FC</name>
+    <sport>Football</sport>
+    <college>Christ University</college>
+    <captain>Aditya Menon</captain>
+    <email>aditya.menon@christ.edu.in</email>
+    <mobile>9845098765</mobile>
+    <squad>12</squad>
+    <fee>2400</fee>
+  </team>
+
+  <team id="T05" seed="2">
+    <name>Deccan Dynamos</name>
+    <sport>Football</sport>
+    <college>BMS College of Engineering</college>
+    <captain>Sameer Khan</captain>
+    <email>sameer.khan@bmsce.edu.in</email>
+    <mobile>9880456789</mobile>
+    <squad>11</squad>
+    <fee>2300</fee>
+  </team>
+
+  <team id="T06" seed="3">
+    <name>Coastal United</name>
+    <sport>Football</sport>
+    <college>Jain University</college>
+    <captain>Nikhil D'Souza</captain>
+    <email>nikhil.dsouza@jain.edu.in</email>
+    <mobile>9912345678</mobile>
+    <squad>10</squad>
+    <fee>2200</fee>
+  </team>
+
+  <team id="T07" seed="1">
+    <name>Hoops Academy</name>
+    <sport>Basketball</sport>
+    <college>Mount Carmel College</college>
+    <captain>Rahul Verma</captain>
+    <email>rahul.verma@mcc.edu.in</email>
+    <mobile>9845123987</mobile>
+    <squad>9</squad>
+    <fee>1900</fee>
+  </team>
+
+  <team id="T08" seed="2">
+    <name>Slam Dunkers</name>
+    <sport>Basketball</sport>
+    <college>PES University</college>
+    <captain>Karan Malhotra</captain>
+    <email>karan.malhotra@pes.edu.in</email>
+    <mobile>9880678912</mobile>
+    <squad>8</squad>
+    <fee>1800</fee>
+  </team>
+
+  <team id="T09" seed="3">
+    <name>Court Kings</name>
+    <sport>Basketball</sport>
+    <college>Dayananda Sagar College</college>
+    <captain>Farhan Ali</captain>
+    <email>farhan.ali@dsu.edu.in</email>
+    <mobile>9901567890</mobile>
+    <squad>8</squad>
+    <fee>1800</fee>
+  </team>
+
+  <team id="T10" seed="1">
+    <name>Smash Kings</name>
+    <sport>Badminton</sport>
+    <college>Christ University</college>
+    <captain>Ananya Iyer</captain>
+    <email>ananya.iyer@christ.edu.in</email>
+    <mobile>9845234567</mobile>
+    <squad>6</squad>
+    <fee>1200</fee>
+  </team>
+
+  <team id="T11" seed="2">
+    <name>Net Ninjas</name>
+    <sport>Badminton</sport>
+    <college>St. Joseph's College</college>
+    <captain>Meera Pillai</captain>
+    <email>meera.pillai@sjc.edu.in</email>
+    <mobile>9880789012</mobile>
+    <squad>6</squad>
+    <fee>1200</fee>
+  </team>
+
+  <team id="T12" seed="3">
+    <name>Shuttle Storm</name>
+    <sport>Badminton</sport>
+    <college>RV College of Engineering</college>
+    <captain>Tanvi Desai</captain>
+    <email>tanvi.desai@rvce.edu.in</email>
+    <mobile>9901890123</mobile>
+    <squad>5</squad>
+    <fee>1100</fee>
+  </team>
+
+  <team id="T13" seed="1">
+    <name>Spikers United</name>
+    <sport>Volleyball</sport>
+    <college>BMS College of Engineering</college>
+    <captain>Harshith Gowda</captain>
+    <email>harshith.gowda@bmsce.edu.in</email>
+    <mobile>9845345678</mobile>
+    <squad>10</squad>
+    <fee>1800</fee>
+  </team>
+
+  <team id="T14" seed="2">
+    <name>Block Party</name>
+    <sport>Volleyball</sport>
+    <college>Jain University</college>
+    <captain>Shreya Kamath</captain>
+    <email>shreya.kamath@jain.edu.in</email>
+    <mobile>9880890123</mobile>
+    <squad>9</squad>
+    <fee>1700</fee>
+  </team>
+
+  <team id="T15" seed="3">
+    <name>Ace Attackers</name>
+    <sport>Volleyball</sport>
+    <college>Mount Carmel College</college>
+    <captain>Divya Reddy</captain>
+    <email>divya.reddy@mcc.edu.in</email>
+    <mobile>9901901234</mobile>
+    <squad>9</squad>
+    <fee>1700</fee>
+  </team>
+
+  <team id="T16" seed="1">
+    <name>Track Blazers</name>
+    <sport>Athletics</sport>
+    <college>PES University</college>
+    <captain>Manish Kumar</captain>
+    <email>manish.kumar@pes.edu.in</email>
+    <mobile>9845456789</mobile>
+    <squad>8</squad>
+    <fee>1200</fee>
+  </team>
+
+  <team id="T17" seed="2">
+    <name>Sprint Society</name>
+    <sport>Athletics</sport>
+    <college>Christ University</college>
+    <captain>Aishwarya Rao</captain>
+    <email>aishwarya.rao@christ.edu.in</email>
+    <mobile>9880901234</mobile>
+    <squad>7</squad>
+    <fee>1100</fee>
+  </team>
+
+  <team id="T18" seed="3">
+    <name>Field Force</name>
+    <sport>Athletics</sport>
+    <college>Dayananda Sagar College</college>
+    <captain>Girish Patil</captain>
+    <email>girish.patil@dsu.edu.in</email>
+    <mobile>9901012345</mobile>
+    <squad>7</squad>
+    <fee>1100</fee>
+  </team>
+</teams>

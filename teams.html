@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Meet the 18 teams of SPARDHA 2027 and register your college squad. Team fees are calculated instantly by squad size." />
+  <title>Teams | SPARDHA 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="SPARDHA 2027 home">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">
+          <strong>SPARDHA 2027</strong>
+          <small>Inter-College Sports Championship</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="teams.html">Teams</a></li>
+        <li><a href="players.html">Players</a></li>
+        <li><a href="fixtures.html">Fixtures</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a class="nav-register" href="teams.html#register">Register</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span aria-hidden="true">/</span><span>Teams</span>
+        </nav>
+        <h1>Team <span class="text-lime">directory</span></h1>
+        <p>
+          Eighteen confirmed squads across six disciplines. Filter by sport, search for a college,
+          and hover over any card for a quick captain preview.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="directory">
+      <div class="wrap">
+        <div class="filter-bar">
+          <div class="chips" id="teamFilters" role="group" aria-label="Filter teams by sport">
+            <button class="chip active" type="button" data-sport="All">All sports</button>
+            <button class="chip" type="button" data-sport="Cricket">Cricket</button>
+            <button class="chip" type="button" data-sport="Football">Football</button>
+            <button class="chip" type="button" data-sport="Basketball">Basketball</button>
+            <button class="chip" type="button" data-sport="Badminton">Badminton</button>
+            <button class="chip" type="button" data-sport="Volleyball">Volleyball</button>
+            <button class="chip" type="button" data-sport="Athletics">Athletics</button>
+          </div>
+          <div class="search-box">
+            <label class="sr-only" for="teamSearch">Search teams</label>
+            <input id="teamSearch" type="search" placeholder="Search team or college…" autocomplete="off" />
+          </div>
+        </div>
+
+        <p class="muted" style="margin-bottom: 20px; font-size: 0.85rem;">
+          <span id="teamCount">18 teams</span> ·
+          <span id="teamSpotlight">Hover a team card to preview its captain and squad.</span>
+        </p>
+
+        <div class="team-grid" id="teamGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="fees">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Transparent pricing</span>
+            <h2 class="section-title">Registration <span class="text-lime">fee structure</span></h2>
+            <p class="section-desc">
+              Every team pays a flat sport fee plus a per-player charge. The calculator in the
+              registration form updates the total as you change sport and squad size.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="data-table">
+            <caption>Team registration fees — SPARDHA 2027</caption>
+            <thead>
+              <tr>
+                <th rowspan="2" scope="col">Sport</th>
+                <th colspan="2" scope="colgroup">Fee components</th>
+                <th rowspan="2" scope="col">Squad size</th>
+                <th rowspan="2" scope="col">Maximum team fee</th>
+              </tr>
+              <tr>
+                <th scope="col">Base fee</th>
+                <th scope="col">Per player</th>
+              </tr>
+            </thead>
+            <tbody id="feeTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="register">
+      <div class="wrap">
+        <div class="split">
+          <div class="form-card reveal">
+            <div class="form-head">
+              <h2>Register your team</h2>
+              <p>Fill in the captain's details and squad size. Fields marked * are required.</p>
+            </div>
+
+            <form id="teamForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="teamName">Team name <span class="req">*</span></label>
+                  <input id="teamName" name="teamName" type="text" placeholder="e.g. Mysore Mavericks" autocomplete="organization" />
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="teamSport">Sport <span class="req">*</span></label>
+                  <select id="teamSport" name="teamSport">
+                    <option value="">Select a sport</option>
+                  </select>
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field full">
+                  <label for="teamCollege">College / institution <span class="req">*</span></label>
+                  <input id="teamCollege" name="teamCollege" type="text" placeholder="e.g. Christ University" autocomplete="organization" />
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="captainName">Captain's full name <span class="req">*</span></label>
+                  <input id="captainName" name="captainName" type="text" placeholder="e.g. Arjun Rao" autocomplete="name" />
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="captainEmail">Captain's email <span class="req">*</span></label>
+                  <input id="captainEmail" name="captainEmail" type="email" placeholder="captain@college.edu.in" autocomplete="email" />
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="captainMobile">Mobile number <span class="req">*</span></label>
+                  <input id="captainMobile" name="captainMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel" />
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="playerCount">Number of players <span class="req">*</span></label>
+                  <input id="playerCount" name="playerCount" type="number" min="4" max="15" value="11" />
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="calc-box" aria-live="polite">
+                <h4>Live fee estimate</h4>
+                <div class="calc-row"><span>Base sport fee</span><b id="calcBase">₹0</b></div>
+                <div class="calc-row"><span id="calcSquadLabel">Squad fee (0 players × ₹100)</span><b id="calcSquad">₹0</b></div>
+                <div class="calc-row total"><span>Total payable</span><b id="calcTotal">₹0</b></div>
+              </div>
+
+              <div class="checkbox-field">
+                <input id="teamTerms" name="teamTerms" type="checkbox" />
+                <label for="teamTerms">
+                  I confirm that every squad member is a bonafide student of the college named above
+                  and that the team accepts the tournament rules and code of conduct. <span class="req">*</span>
+                </label>
+              </div>
+              <span class="error-msg" id="teamTermsError" aria-live="polite" style="display:block; margin-top:-10px; margin-bottom:10px;"></span>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Submit registration</button>
+                <button class="btn btn-ghost" type="reset">Clear form</button>
+              </div>
+            </form>
+
+            <div class="confirmation" id="teamConfirmation" role="status"></div>
+          </div>
+
+          <aside class="reveal">
+            <div class="list-panel" style="margin-bottom: 20px;">
+              <h3>Registration checklist</h3>
+              <ul class="check-list">
+                <li>Team name must be unique and at least 3 characters long.</li>
+                <li>Squad size must sit within the sport's minimum and maximum.</li>
+                <li>Captain's email and mobile are used for all match communication.</li>
+                <li>Jersey numbers are assigned on the Players page.</li>
+                <li>Registration closes on 28 February 2027.</li>
+              </ul>
+            </div>
+
+            <div class="list-panel">
+              <h3>Need help?</h3>
+              <p class="muted" style="font-size:0.86rem; margin-bottom:14px;">
+                The tournament desk is open from 9 AM to 5 PM on weekdays.
+              </p>
+              <div class="team-meta">
+                <span>Email <b>sports@aiml.edu.in</b></span>
+                <span>Phone <b>+91 80 4567 8900</b></span>
+                <span>Venue <b>Sports Complex, Block C</b></span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">S</span>
+          <span class="brand-text">
+            <strong>SPARDHA 2027</strong>
+            <small>Inter-College Sports Championship</small>
+          </span>
+        </a>
+        <p>
+          Organised by the Department of Artificial Intelligence &amp; Machine Learning.
+          University Sports Complex, Bengaluru — 12 to 15 March 2027.
+        </p>
+        <div class="data-links">
+          <a class="data-link" href="xml/teams.xml"><code>XML</code> Teams</a>
+          <a class="data-link" href="xml/players.xml"><code>XML</code> Players</a>
+          <a class="data-link" href="xml/fixtures.xml"><code>XML</code> Fixtures</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Portal</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="teams.html">Teams</a></li>
+          <li><a href="players.html">Players</a></li>
+          <li><a href="fixtures.html">Fixtures</a></li>
+          <li><a href="results.html">Results</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Sports</h4>
+        <ul>
+          <li><a href="teams.html?sport=Cricket">Cricket</a></li>
+          <li><a href="teams.html?sport=Football">Football</a></li>
+          <li><a href="teams.html?sport=Basketball">Basketball</a></li>
+          <li><a href="teams.html?sport=Badminton">Badminton</a></li>
+          <li><a href="teams.html?sport=Volleyball">Volleyball</a></li>
+          <li><a href="teams.html?sport=Athletics">Athletics</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="xhtml/live-score.xhtml">Live score (XHTML)</a></li>
+          <li><a href="xml/teams.xml">Teams XML</a></li>
+          <li><a href="xml/players.xml">Players XML</a></li>
+          <li><a href="xml/fixtures.xml">Fixtures XML</a></li>
+          <li><a href="xml/sports.dtd">Sports DTD</a></li>
+          <li><a href="xml/sports.css">XML stylesheet</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:sports@aiml.edu.in">sports@aiml.edu.in</a></li>
+          <li><a href="tel:+918045678900">+91 80 4567 8900</a></li>
+          <li><a href="teams.html#register">Registration desk</a></li>
+          <li><a href="fixtures.html#venues">Venue directory</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <span>© <span id="year">2027</span> SPARDHA 2027 · Department of AIML. All rights reserved.</span>
+      <span>Built with HTML5, CSS3, JavaScript, XHTML &amp; XML · <a href="xml/sports.dtd">View DTD</a></span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/teams.js"></script>
+</body>
+</html>

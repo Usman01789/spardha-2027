@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse the SPARDHA 2027 player directory and register a player with live eligibility checks for age, jersey number and squad limits." />
+  <title>Players | SPARDHA 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="SPARDHA 2027 home">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">
+          <strong>SPARDHA 2027</strong>
+          <small>Inter-College Sports Championship</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="teams.html">Teams</a></li>
+        <li><a class="active" href="players.html">Players</a></li>
+        <li><a href="fixtures.html">Fixtures</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a class="nav-register" href="teams.html#register">Register</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span aria-hidden="true">/</span><span>Players</span>
+        </nav>
+        <h1>Player <span class="text-lime">hub</span></h1>
+        <p>
+          Every athlete, every jersey, every position. Browse the registered squad list or add a
+          player with instant eligibility checks for age, jersey number and squad size.
+        </p>
+      </div>
+    </section>
+
+    <!-- Star players -->
+    <section class="section" id="stars">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Ones to watch</span>
+            <h2 class="section-title">Players who <span class="text-lime">change games</span></h2>
+            <p class="section-desc">
+              Hover over a card for a quick scouting note. These four have already been named
+              captains or marquee players by their colleges.
+            </p>
+          </div>
+        </div>
+
+        <div class="player-grid">
+          <article class="player-card reveal" data-player="Arjun Rao" tabindex="0">
+            <span class="player-jersey">#7</span>
+            <h3>Arjun Rao</h3>
+            <p class="pos">Batter · Age 21</p>
+            <span class="team-name">Mysore Mavericks · Cricket</span>
+          </article>
+
+          <article class="player-card reveal" data-player="Ananya Iyer" tabindex="0">
+            <span class="player-jersey">#3</span>
+            <h3>Ananya Iyer</h3>
+            <p class="pos">Singles · Age 19</p>
+            <span class="team-name">Smash Kings · Badminton</span>
+          </article>
+
+          <article class="player-card reveal" data-player="Rahul Verma" tabindex="0">
+            <span class="player-jersey">#23</span>
+            <h3>Rahul Verma</h3>
+            <p class="pos">Point Guard · Age 21</p>
+            <span class="team-name">Hoops Academy · Basketball</span>
+          </article>
+
+          <article class="player-card reveal" data-player="Harshith Gowda" tabindex="0">
+            <span class="player-jersey">#6</span>
+            <h3>Harshith Gowda</h3>
+            <p class="pos">Setter · Age 22</p>
+            <span class="team-name">Spikers United · Volleyball</span>
+          </article>
+        </div>
+
+        <p class="muted" id="playerSpotlight" style="margin-top: 18px; font-size: 0.85rem;">
+          Hover or focus a player card to see their scouting note.
+        </p>
+      </div>
+    </section>
+
+    <!-- Player directory -->
+    <section class="section section-alt" id="directory">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Registered squads</span>
+            <h2 class="section-title">Player <span class="text-lime">directory</span></h2>
+            <p class="section-desc">
+              Players are grouped by team, with jersey numbers and positions. Use the sport chips
+              and team dropdown to narrow the list.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="chips" id="playerSportChips" role="group" aria-label="Filter players by sport">
+            <button class="chip active" type="button" data-sport="All">All sports</button>
+            <button class="chip" type="button" data-sport="Cricket">Cricket</button>
+            <button class="chip" type="button" data-sport="Football">Football</button>
+            <button class="chip" type="button" data-sport="Basketball">Basketball</button>
+            <button class="chip" type="button" data-sport="Badminton">Badminton</button>
+            <button class="chip" type="button" data-sport="Volleyball">Volleyball</button>
+            <button class="chip" type="button" data-sport="Athletics">Athletics</button>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <label class="sr-only" for="playerTeamFilter">Filter by team</label>
+            <select class="filter-select" id="playerTeamFilter">
+              <option value="All">All teams</option>
+            </select>
+            <div class="search-box">
+              <label class="sr-only" for="playerSearch">Search players</label>
+              <input id="playerSearch" type="search" placeholder="Search player or position…" autocomplete="off" />
+            </div>
+          </div>
+        </div>
+
+        <p class="muted" style="margin-bottom: 18px; font-size: 0.85rem;" id="playerCount">26 players registered</p>
+
+        <div class="table-wrap reveal">
+          <table class="data-table">
+            <caption>SPARDHA 2027 — registered player list</caption>
+            <thead>
+              <tr>
+                <th rowspan="2" scope="col">Team</th>
+                <th colspan="5" scope="colgroup">Player details</th>
+                <th rowspan="2" scope="col">Sport</th>
+              </tr>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Jersey</th>
+                <th scope="col">Position</th>
+                <th scope="col">Age</th>
+                <th scope="col">Contact</th>
+              </tr>
+            </thead>
+            <tbody id="playerTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Player registration -->
+    <section class="section" id="register">
+      <div class="wrap">
+        <div class="split">
+          <div class="form-card reveal">
+            <div class="form-head">
+              <h2>Register a player</h2>
+              <p>Select a sport first, then choose the team. Eligibility updates as you type.</p>
+            </div>
+
+            <form id="playerForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="playerName">Player's full name <span class="req">*</span></label>
+                  <input id="playerName" name="playerName" type="text" placeholder="e.g. Arjun Rao" autocomplete="name" />
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="playerEmail">Email address <span class="req">*</span></label>
+                  <input id="playerEmail" name="playerEmail" type="email" placeholder="player@college.edu.in" autocomplete="email" />
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="playerMobile">Mobile number <span class="req">*</span></label>
+                  <input id="playerMobile" name="playerMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel" />
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="playerJersey">Jersey number <span class="req">*</span></label>
+                  <input id="playerJersey" name="playerJersey" type="number" min="1" max="99" placeholder="1 – 99" />
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="playerSport">Sport <span class="req">*</span></label>
+                  <select id="playerSport" name="playerSport">
+                    <option value="">Select a sport</option>
+                  </select>
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="playerTeam">Team <span class="req">*</span></label>
+                  <select id="playerTeam" name="playerTeam">
+                    <option value="">Select a sport first</option>
+                  </select>
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="playerPosition">Position / event <span class="req">*</span></label>
+                  <select id="playerPosition" name="playerPosition">
+                    <option value="">Select a sport first</option>
+                  </select>
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="playerAge">Age <span class="req">*</span></label>
+                  <input id="playerAge" name="playerAge" type="number" min="16" max="25" placeholder="16 – 25" />
+                  <span class="error-msg" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="eligibility" aria-live="polite">
+                <h4>Live eligibility check</h4>
+                <ul class="elig-list" id="eligList">
+                  <li class="wait" id="eligAge"><span class="icon">?</span><span>Age must be between 16 and 25.</span></li>
+                  <li class="wait" id="eligJersey"><span class="icon">?</span><span>Jersey number must be 1–99 and unused in the selected team.</span></li>
+                  <li class="wait" id="eligTeam"><span class="icon">?</span><span>Select a sport and a matching team.</span></li>
+                  <li class="wait" id="eligRoster"><span class="icon">?</span><span>Team roster must have an open slot.</span></li>
+                </ul>
+                <div class="elig-verdict wait" id="eligVerdict">Complete the form to check eligibility.</div>
+              </div>
+
+              <div class="checkbox-field">
+                <input id="playerTerms" name="playerTerms" type="checkbox" />
+                <label for="playerTerms">
+                  I confirm this player is a bonafide student, aged 16–25, and has not registered
+                  with any other team in the same sport. <span class="req">*</span>
+                </label>
+              </div>
+              <span class="error-msg" id="playerTermsError" aria-live="polite" style="display:block; margin-top:-10px; margin-bottom:10px;"></span>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Register player</button>
+                <button class="btn btn-ghost" type="reset">Clear form</button>
+              </div>
+            </form>
+
+            <div class="confirmation" id="playerConfirmation" role="status"></div>
+          </div>
+
+          <aside class="reveal">
+            <div class="list-panel" style="margin-bottom: 20px;">
+              <h3>Squad rules</h3>
+              <ul class="check-list">
+                <li>Age must be 16–25 on 1 March 2027.</li>
+                <li>Jersey numbers are unique within a team.</li>
+                <li>A player can represent only one team per sport.</li>
+                <li>The roster must stay within the sport's maximum squad size.</li>
+                <li>Carry a valid college ID to every match.</li>
+              </ul>
+            </div>
+
+            <div class="list-panel">
+              <h3>Registration desk</h3>
+              <div class="team-meta">
+                <span>Email <b>sports@aiml.edu.in</b></span>
+                <span>Phone <b>+91 80 4567 8900</b></span>
+                <span>Hours <b>9 AM – 5 PM, weekdays</b></span>
+              </div>
+              <p class="muted" style="font-size:0.82rem; margin-top:14px;">
+                Team registrations must be completed before individual players can be added.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">S</span>
+          <span class="brand-text">
+            <strong>SPARDHA 2027</strong>
+            <small>Inter-College Sports Championship</small>
+          </span>
+        </a>
+        <p>
+          Organised by the Department of Artificial Intelligence &amp; Machine Learning.
+          University Sports Complex, Bengaluru — 12 to 15 March 2027.
+        </p>
+        <div class="data-links">
+          <a class="data-link" href="xml/teams.xml"><code>XML</code> Teams</a>
+          <a class="data-link" href="xml/players.xml"><code>XML</code> Players</a>
+          <a class="data-link" href="xml/fixtures.xml"><code>XML</code> Fixtures</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Portal</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="teams.html">Teams</a></li>
+          <li><a href="players.html">Players</a></li>
+          <li><a href="fixtures.html">Fixtures</a></li>
+          <li><a href="results.html">Results</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Sports</h4>
+        <ul>
+          <li><a href="teams.html?sport=Cricket">Cricket</a></li>
+          <li><a href="teams.html?sport=Football">Football</a></li>
+          <li><a href="teams.html?sport=Basketball">Basketball</a></li>
+          <li><a href="teams.html?sport=Badminton">Badminton</a></li>
+          <li><a href="teams.html?sport=Volleyball">Volleyball</a></li>
+          <li><a href="teams.html?sport=Athletics">Athletics</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="xhtml/live-score.xhtml">Live score (XHTML)</a></li>
+          <li><a href="xml/teams.xml">Teams XML</a></li>
+          <li><a href="xml/players.xml">Players XML</a></li>
+          <li><a href="xml/fixtures.xml">Fixtures XML</a></li>
+          <li><a href="xml/sports.dtd">Sports DTD</a></li>
+          <li><a href="xml/sports.css">XML stylesheet</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:sports@aiml.edu.in">sports@aiml.edu.in</a></li>
+          <li><a href="tel:+918045678900">+91 80 4567 8900</a></li>
+          <li><a href="teams.html#register">Registration desk</a></li>
+          <li><a href="fixtures.html#venues">Venue directory</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <span>© <span id="year">2027</span> SPARDHA 2027 · Department of AIML. All rights reserved.</span>
+      <span>Built with HTML5, CSS3, JavaScript, XHTML &amp; XML · <a href="xml/sports.dtd">View DTD</a></span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/players.js"></script>
+</body>
+</html>

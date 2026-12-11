@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================
+     SPARDHA 2027 — Document Type Definition
+     Shared DTD for teams.xml, players.xml and fixtures.xml
+     ============================================================ -->
+
+<!-- Root: team register -->
+<!ELEMENT teams (team+)>
+<!ELEMENT team (name, sport, college, captain, email, mobile, squad, fee)>
+<!ATTLIST team
+          id   ID     #REQUIRED
+          seed CDATA  #IMPLIED>
+
+<!ELEMENT name    (#PCDATA)>
+<!ELEMENT sport   (#PCDATA)>
+<!ELEMENT college (#PCDATA)>
+<!ELEMENT captain (#PCDATA)>
+<!ELEMENT email   (#PCDATA)>
+<!ELEMENT mobile  (#PCDATA)>
+<!ELEMENT squad   (#PCDATA)>
+<!ELEMENT fee     (#PCDATA)>
+
+<!-- Root: player register -->
+<!ELEMENT players (player+)>
+<!ELEMENT player (name, jersey, position, teamName, sport, age, email, mobile)>
+<!ATTLIST player
+          id ID #REQUIRED>
+
+<!ELEMENT jersey   (#PCDATA)>
+<!ELEMENT position (#PCDATA)>
+<!ELEMENT teamName (#PCDATA)>
+<!ELEMENT age      (#PCDATA)>
+
+<!-- Root: fixture list -->
+<!ELEMENT fixtures (fixture+)>
+<!ELEMENT fixture (sport, round, teamA, teamB, date, time, venue, status)>
+<!ATTLIST fixture
+          id ID #REQUIRED>
+
+<!ELEMENT round  (#PCDATA)>
+<!ELEMENT teamA  (#PCDATA)>
+<!ELEMENT teamB  (#PCDATA)>
+<!ELEMENT date   (#PCDATA)>
+<!ELEMENT time   (#PCDATA)>
+<!ELEMENT venue  (#PCDATA)>
+<!ELEMENT status (#PCDATA)>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SPARDHA 2027 fixtures, match schedule and venue directory. Filter by sport and follow the countdown to the next match." />
+  <title>Fixtures | SPARDHA 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="SPARDHA 2027 home">
+        <span class="brand-mark">S</span>
+        <span class="brand-text">
+          <strong>SPARDHA 2027</strong>
+          <small>Inter-College Sports Championship</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="teams.html">Teams</a></li>
+        <li><a href="players.html">Players</a></li>
+        <li><a class="active" href="fixtures.html">Fixtures</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a class="nav-register" href="teams.html#register">Register</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span aria-hidden="true">/</span><span>Fixtures</span>
+        </nav>
+        <h1>Fixtures &amp; <span class="text-lime">schedule</span></h1>
+        <p>
+          Every league match across six sports, grouped by discipline. Filter the schedule,
+          check the countdown to the next whistle, and find your venue.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="next-match reveal">
+          <div>
+            <span class="kicker">Up next</span>
+            <h3 id="nextMatchTitle">Loading next match…</h3>
+            <p id="nextMatchMeta">Checking the schedule…</p>
+          </div>
+          <div class="mini-countdown" id="nextMatchCountdown" aria-label="Countdown to the next match">
+            <div><b data-unit="days">00</b><small>Days</small></div>
+            <div><b data-unit="hours">00</b><small>Hrs</small></div>
+            <div><b data-unit="minutes">00</b><small>Min</small></div>
+            <div><b data-unit="seconds">00</b><small>Sec</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schedule">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">League stage</span>
+            <h2 class="section-title">Match <span class="text-lime">schedule</span></h2>
+            <p class="section-desc">
+              All timings are IST. Each sport plays a three-match round robin before the
+              knockout stage on 15 March.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="chips" id="fixtureFilters" role="group" aria-label="Filter fixtures by sport">
+            <button class="chip active" type="button" data-sport="All">All sports</button>
+            <button class="chip" type="button" data-sport="Cricket">Cricket</button>
+            <button class="chip" type="button" data-sport="Football">Football</button>
+            <button class="chip" type="button" data-sport="Basketball">Basketball</button>
+            <button class="chip" type="button" data-sport="Badminton">Badminton</button>
+            <button class="chip" type="button" data-sport="Volleyball">Volleyball</button>
+            <button class="chip" type="button" data-sport="Athletics">Athletics</button>
+          </div>
+          <span class="muted" id="fixtureCount" style="font-size:0.82rem;">18 matches</span>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="data-table" id="fixturesTable">
+            <caption>SPARDHA 2027 — league fixtures</caption>
+            <thead>
+              <tr>
+                <th scope="col">Sport</th>
+                <th scope="col">Match</th>
+                <th scope="col">Round</th>
+                <th scope="col">Date</th>
+                <th scope="col">Time</th>
+                <th scope="col">Venue</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="fixturesBody"></tbody>
+          </table>
+        </div>
+
+        <p class="muted" style="margin-top:16px; font-size:0.82rem;">
+          Need a live score? Open the <a href="xhtml/live-score.xhtml" style="color:var(--lime);">XHTML live score console</a>
+          or download the <a href="xml/fixtures.xml" style="color:var(--lime);">fixtures XML feed</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-tight" id="finals">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Medal round</span>
+            <h2 class="section-title">Finals <span class="text-lime">day</span></h2>
+            <p class="section-desc">
+              The top two teams from each league table contest the final on 15 March.
+              All finals are followed by the prize distribution on the main stage.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="data-table">
+            <caption>Finals schedule — 15 March 2027</caption>
+            <thead>
+              <tr>
+                <th rowspan="2" scope="col">Session</th>
+                <th rowspan="2" scope="col">Time</th>
+                <th colspan="2" scope="colgroup">Final</th>
+                <th rowspan="2" scope="col">Venue</th>
+              </tr>
+              <tr>
+                <th scope="col">Sport</th>
+                <th scope="col">Match</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="date-cell" rowspan="2">Morning</td>
+                <td class="center">09:00</td>
+                <td class="team-cell">Athletics</td>
+                <td>Track &amp; field finals</td>
+                <td>Athletics Track</td>
+              </tr>
+              <tr>
+                <td class="center">11:00</td>
+                <td class="team-cell">Badminton</td>
+                <td>Singles &amp; doubles finals</td>
+                <td>Indoor Arena</td>
+              </tr>
+              <tr>
+                <td class="date-cell" rowspan="2">Afternoon</td>
+                <td class="center">12:30</td>
+                <td class="team-cell">Volleyball</td>
+                <td>Best-of-three final</td>
+                <td>Volleyball Court</td>
+              </tr>
+              <tr>
+                <td class="center">14:00</td>
+                <td class="team-cell">Basketball</td>
+                <td>Championship game</td>
+                <td>Indoor Arena</td>
+              </tr>
+              <tr>
+                <td class="date-cell" rowspan="2">Evening</td>
+                <td class="center">16:00</td>
+                <td class="team-cell">Football</td>
+                <td>Championship final</td>
+                <td>Football Turf</td>
+              </tr>
+              <tr>
+                <td class="center">18:00</td>
+                <td class="team-cell">Cricket</td>
+                <td>20-over final under lights</td>
+                <td>Main Ground</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="venues">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="kicker">Plan your day</span>
+            <h2 class="section-title">Venue <span class="text-lime">directory</span></h2>
+            <p class="section-desc">
+              Five venues across the University Sports Complex. Indoor sports share the arena,
+              so check the court allocation before you travel.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="data-table">
+            <caption>University Sports Complex — venue and facility details</caption>
+            <thead>
+              <tr>
+                <th rowspan="2" scope="col">Venue</th>
+                <th colspan="2" scope="colgroup">Allocation</th>
+                <th rowspan="2" scope="col">Capacity</th>
+                <th rowspan="2" scope="col">Surface &amp; facilities</th>
+              </tr>
+              <tr>
+                <th scope="col">Sport</th>
+                <th scope="col">Courts / lanes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="team-cell" rowspan="2">Indoor Arena</td>
+                <td>Basketball</td>
+                <td>1 show court</td>
+                <td class="center" rowspan="2">1,200</td>
+                <td rowspan="2">Wooden court, air-conditioned hall, two changing rooms, electronic scoreboard</td>
+              </tr>
+              <tr>
+                <td>Badminton</td>
+                <td>2 courts</td>
+              </tr>
+              <tr>
+                <td class="team-cell">Main Ground</td>
+                <td>Cricket</td>
+                <td>1 pitch</td>
+                <td class="center">5,000</td>
+                <td>Natural turf, covered pavilion, floodlights, digital scoreboard</td>
+              </tr>
+              <tr>
+                <td class="team-cell">Football Turf</td>
+                <td>Football</td>
+                <td>1 turf</td>
+                <td class="center">2,000</td>
+                <td>Artificial turf, team dugouts, changing rooms, warm-up zone</td>
+              </tr>
+              <tr>
+                <td class="team-cell">Volleyball Court</td>
+                <td>Volleyball</td>
+                <td>2 courts</td>
+                <td class="center">800</td>
+                <td>Synthetic court, referee stands, warm-up area, shaded seating</td>
+              </tr>
+              <tr>
+                <td class="team-cell">Athletics Track</td>
+                <td>Athletics</td>
+                <td>8 lanes</td>
+                <td class="center">3,000</td>
+                <td>8-lane synthetic track, long jump pit, photo-finish system, timing gate</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">S</span>
+          <span class="brand-text">
+            <strong>SPARDHA 2027</strong>
+            <small>Inter-College Sports Championship</small>
+          </span>
+        </a>
+        <p>
+          Organised by the Department of Artificial Intelligence &amp; Machine Learning.
+          University Sports Complex, Bengaluru — 12 to 15 March 2027.
+        </p>
+        <div class="data-links">
+          <a class="data-link" href="xml/teams.xml"><code>XML</code> Teams</a>
+          <a class="data-link" href="xml/players.xml"><code>XML</code> Players</a>
+          <a class="data-link" href="xml/fixtures.xml"><code>XML</code> Fixtures</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Portal</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="teams.html">Teams</a></li>
+          <li><a href="players.html">Players</a></li>
+          <li><a href="fixtures.html">Fixtures</a></li>
+          <li><a href="results.html">Results</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Sports</h4>
+        <ul>
+          <li><a href="teams.html?sport=Cricket">Cricket</a></li>
+          <li><a href="teams.html?sport=Football">Football</a></li>
+          <li><a href="teams.html?sport=Basketball">Basketball</a></li>
+          <li><a href="teams.html?sport=Badminton">Badminton</a></li>
+          <li><a href="teams.html?sport=Volleyball">Volleyball</a></li>
+          <li><a href="teams.html?sport=Athletics">Athletics</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="xhtml/live-score.xhtml">Live score (XHTML)</a></li>
+          <li><a href="xml/teams.xml">Teams XML</a></li>
+          <li><a href="xml/players.xml">Players XML</a></li>
+          <li><a href="xml/fixtures.xml">Fixtures XML</a></li>
+          <li><a href="xml/sports.dtd">Sports DTD</a></li>
+          <li><a href="xml/sports.css">XML stylesheet</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:sports@aiml.edu.in">sports@aiml.edu.in</a></li>
+          <li><a href="tel:+918045678900">+91 80 4567 8900</a></li>
+          <li><a href="teams.html#register">Registration desk</a></li>
+          <li><a href="fixtures.html#venues">Venue directory</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <span>© <span id="year">2027</span> SPARDHA 2027 · Department of AIML. All rights reserved.</span>
+      <span>Built with HTML5, CSS3, JavaScript, XHTML &amp; XML · <a href="xml/sports.dtd">View DTD</a></span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/fixtures.js"></script>
+</body>
+</html>

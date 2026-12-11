@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="sports.css"?>
+<!DOCTYPE players SYSTEM "sports.dtd">
+<players>
+  <player id="P01">
+    <name>Arjun Rao</name>
+    <jersey>7</jersey>
+    <position>Batter</position>
+    <teamName>Mysore Mavericks</teamName>
+    <sport>Cricket</sport>
+    <age>21</age>
+    <email>arjun.rao@aiml.edu.in</email>
+    <mobile>9845012301</mobile>
+  </player>
+
+  <player id="P02">
+    <name>Karthik S</name>
+    <jersey>18</jersey>
+    <position>Bowler</position>
+    <teamName>Mysore Mavericks</teamName>
+    <sport>Cricket</sport>
+    <age>22</age>
+    <email>karthik.s@aiml.edu.in</email>
+    <mobile>9845012302</mobile>
+  </player>
+
+  <player id="P03">
+    <name>Suresh Babu</name>
+    <jersey>33</jersey>
+    <position>All-rounder</position>
+    <teamName>Mysore Mavericks</teamName>
+    <sport>Cricket</sport>
+    <age>24</age>
+    <email>suresh.babu@aiml.edu.in</email>
+    <mobile>9845012303</mobile>
+  </player>
+
+  <player id="P04">
+    <name>Rohan Shetty</name>
+    <jersey>10</jersey>
+    <position>All-rounder</position>
+    <teamName>Coastal Titans</teamName>
+    <sport>Cricket</sport>
+    <age>20</age>
+    <email>rohan.shetty@sjc.edu.in</email>
+    <mobile>9880123456</mobile>
+  </player>
+
+  <player id="P05">
+    <name>Manoj Patil</name>
+    <jersey>45</jersey>
+    <position>Wicket-keeper</position>
+    <teamName>Coastal Titans</teamName>
+    <sport>Cricket</sport>
+    <age>23</age>
+    <email>manoj.patil@sjc.edu.in</email>
+    <mobile>9880123457</mobile>
+  </player>
+
+  <player id="P06">
+    <name>Vikram Nair</name>
+    <jersey>1</jersey>
+    <position>Batter</position>
+    <teamName>Royal Strikers</teamName>
+    <sport>Cricket</sport>
+    <age>21</age>
+    <email>vikram.nair@rvce.edu.in</email>
+    <mobile>9901234567</mobile>
+  </player>
+
+  <player id="P07">
+    <name>Sanjay Gowda</name>
+    <jersey>27</jersey>
+    <position>Bowler</position>
+    <teamName>Royal Strikers</teamName>
+    <sport>Cricket</sport>
+    <age>22</age>
+    <email>sanjay.gowda@rvce.edu.in</email>
+    <mobile>9901234568</mobile>
+  </player>
+
+  <player id="P08">
+    <name>Aditya Menon</name>
+    <jersey>9</jersey>
+    <position>Forward</position>
+    <teamName>United Strikers FC</teamName>
+    <sport>Football</sport>
+    <age>20</age>
+    <email>aditya.menon@christ.edu.in</email>
+    <mobile>9845098765</mobile>
+  </player>
+
+  <player id="P09">
+    <name>Noel D'Souza</name>
+    <jersey>4</jersey>
+    <position>Defender</position>
+    <teamName>United Strikers FC</teamName>
+    <sport>Football</sport>
+    <age>21</age>
+    <email>noel.dsouza@christ.edu.in</email>
+    <mobile>9845098766</mobile>
+  </player>
+
+  <player id="P10">
+    <name>Sameer Khan</name>
+    <jersey>10</jersey>
+    <position>Midfielder</position>
+    <teamName>Deccan Dynamos</teamName>
+    <sport>Football</sport>
+    <age>22</age>
+    <email>sameer.khan@bmsce.edu.in</email>
+    <mobile>9880456789</mobile>
+  </player>
+
+  <player id="P11">
+    <name>Nikhil D'Souza</name>
+    <jersey>7</jersey>
+    <position>Winger</position>
+    <teamName>Coastal United</teamName>
+    <sport>Football</sport>
+    <age>19</age>
+    <email>nikhil.dsouza@jain.edu.in</email>
+    <mobile>9912345678</mobile>
+  </player>
+
+  <player id="P12">
+    <name>Anil Kumar</name>
+    <jersey>55</jersey>
+    <position>Goalkeeper</position>
+    <teamName>Coastal United</teamName>
+    <sport>Football</sport>
+    <age>23</age>
+    <email>anil.kumar@jain.edu.in</email>
+    <mobile>9912345679</mobile>
+  </player>
+
+  <player id="P13">
+    <name>Rahul Verma</name>
+    <jersey>23</jersey>
+    <position>Point Guard</position>
+    <teamName>Hoops Academy</teamName>
+    <sport>Basketball</sport>
+    <age>21</age>
+    <email>rahul.verma@mcc.edu.in</email>
+    <mobile>9845123987</mobile>
+  </player>
+
+  <player id="P14">
+    <name>Priya Nair</name>
+    <jersey>16</jersey>
+    <position>Shooting Guard</position>
+    <teamName>Hoops Academy</teamName>
+    <sport>Basketball</sport>
+    <age>20</age>
+    <email>priya.nair@mcc.edu.in</email>
+    <mobile>9845123988</mobile>
+  </player>
+
+  <player id="P15">
+    <name>Karan Malhotra</name>
+    <jersey>11</jersey>
+    <position>Shooting Guard</position>
+    <teamName>Slam Dunkers</teamName>
+    <sport>Basketball</sport>
+    <age>22</age>
+    <email>karan.malhotra@pes.edu.in</email>
+    <mobile>9880678912</mobile>
+  </player>
+
+  <player id="P16">
+    <name>Farhan Ali</name>
+    <jersey>8</jersey>
+    <position>Center</position>
+    <teamName>Court Kings</teamName>
+    <sport>Basketball</sport>
+    <age>20</age>
+    <email>farhan.ali@dsu.edu.in</email>
+    <mobile>9901567890</mobile>
+  </player>
+
+  <player id="P17">
+    <name>Ananya Iyer</name>
+    <jersey>3</jersey>
+    <position>Singles</position>
+    <teamName>Smash Kings</teamName>
+    <sport>Badminton</sport>
+    <age>19</age>
+    <email>ananya.iyer@christ.edu.in</email>
+    <mobile>9845234567</mobile>
+  </player>
+
+  <player id="P18">
+    <name>Meera Pillai</name>
+    <jersey>5</jersey>
+    <position>Doubles</position>
+    <teamName>Net Ninjas</teamName>
+    <sport>Badminton</sport>
+    <age>20</age>
+    <email>meera.pillai@sjc.edu.in</email>
+    <mobile>9880789012</mobile>
+  </player>
+
+  <player id="P19">
+    <name>Tanvi Desai</name>
+    <jersey>2</jersey>
+    <position>Doubles</position>
+    <teamName>Shuttle Storm</teamName>
+    <sport>Badminton</sport>
+    <age>21</age>
+    <email>tanvi.desai@rvce.edu.in</email>
+    <mobile>9901890123</mobile>
+  </player>
+
+  <player id="P20">
+    <name>Harshith Gowda</name>
+    <jersey>6</jersey>
+    <position>Setter</position>
+    <teamName>Spikers United</teamName>
+    <sport>Volleyball</sport>
+    <age>22</age>
+    <email>harshith.gowda@bmsce.edu.in</email>
+    <mobile>9845345678</mobile>
+  </player>
+
+  <player id="P21">
+    <name>Shreya Kamath</name>
+    <jersey>12</jersey>
+    <position>Libero</position>
+    <teamName>Block Party</teamName>
+    <sport>Volleyball</sport>
+    <age>20</age>
+    <email>shreya.kamath@jain.edu.in</email>
+    <mobile>9880890123</mobile>
+  </player>
+
+  <player id="P22">
+    <name>Divya Reddy</name>
+    <jersey>4</jersey>
+    <position>Spiker</position>
+    <teamName>Ace Attackers</teamName>
+    <sport>Volleyball</sport>
+    <age>21</age>
+    <email>divya.reddy@mcc.edu.in</email>
+    <mobile>9901901234</mobile>
+  </player>
+
+  <player id="P23">
+    <name>Manish Kumar</name>
+    <jersey>21</jersey>
+    <position>Sprinter</position>
+    <teamName>Track Blazers</teamName>
+    <sport>Athletics</sport>
+    <age>20</age>
+    <email>manish.kumar@pes.edu.in</email>
+    <mobile>9845456789</mobile>
+  </player>
+
+  <player id="P24">
+    <name>Aishwarya Rao</name>
+    <jersey>14</jersey>
+    <position>Hurdler</position>
+    <teamName>Sprint Society</teamName>
+    <sport>Athletics</sport>
+    <age>19</age>
+    <email>aishwarya.rao@christ.edu.in</email>
+    <mobile>9880901234</mobile>
+  </player>
+
+  <player id="P25">
+    <name>Girish Patil</name>
+    <jersey>9</jersey>
+    <position>Long Jump</position>
+    <teamName>Field Force</teamName>
+    <sport>Athletics</sport>
+    <age>22</age>
+    <email>girish.patil@dsu.edu.in</email>
+    <mobile>9901012345</mobile>
+  </player>
+
+  <player id="P26">
+    <name>Deepa Shetty</name>
+    <jersey>6</jersey>
+    <position>Sprinter</position>
+    <teamName>Track Blazers</teamName>
+    <sport>Athletics</sport>
+    <age>21</age>
+    <email>deepa.shetty@pes.edu.in</email>
+    <mobile>9845456790</mobile>
+  </player>
+</players>
